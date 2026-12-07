@@ -398,21 +398,47 @@
 		});
 	</script>
 	<script>
-	let scrollTimer;
+		let lastScrollTop = 0;
+		let mouseOverMenu = false;
 
-	window.addEventListener('scroll', function () {
+		const header = document.querySelector('header');
 
-    const header = document.querySelector('header');
+		header.addEventListener('mouseenter', () => {
+    		mouseOverMenu = true;
+		});
 
-    header.classList.remove('hide-nav');
+		header.addEventListener('mouseleave', () => {
+    		mouseOverMenu = false;
+		});
 
-    clearTimeout(scrollTimer);
+		window.addEventListener('scroll', function () {
 
-    scrollTimer = setTimeout(function () {
-        header.classList.add('hide-nav');
-    }, 1500);
+    		let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
-	});
+    		// Hide when scrolling down
+    		if (scrollTop > lastScrollTop && scrollTop > 100) {
+
+       			if (!mouseOverMenu) {
+            		header.classList.add('hide-nav');
+        		}
+
+    		}
+    		// Show when scrolling up
+    		else {
+
+        		header.classList.remove('hide-nav');
+
+    		}
+
+    		lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+		});
+		document.addEventListener('mousemove', function (e) {
+
+    		if (e.clientY < 80) {
+        		header.classList.remove('hide-nav');
+    		}
+
+		});
 	</script>
 </body>
 
