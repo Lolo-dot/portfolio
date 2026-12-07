@@ -411,6 +411,8 @@ body.active{
     }
     
     #menu{
+        position: sticky;
+        top: 0;
         height:100%;
         overflow-y:auto;
         box-shadow:none;
