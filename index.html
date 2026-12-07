@@ -439,6 +439,13 @@
 
     		lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
 		});
+		document.addEventListener('mousemove', function (e) {
+
+    		if (e.clientY < 80) {
+        		header.classList.remove('hide-nav');
+    		}
+
+		});
 	</script>
 </body>
 
