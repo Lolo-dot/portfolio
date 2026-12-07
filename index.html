@@ -405,6 +405,7 @@
 
 		header.addEventListener('mouseenter', () => {
     		mouseOverMenu = true;
+    		header.classList.remove('hide-nav');
 		});
 
 		header.addEventListener('mouseleave', () => {
@@ -415,29 +416,28 @@
 
     		let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
-    		// Hide when scrolling down
+    		// scrolling down
     		if (scrollTop > lastScrollTop && scrollTop > 100) {
 
-       			if (!mouseOverMenu) {
+        		if (!mouseOverMenu) {
+            		header.classList.remove('show-nav');
             		header.classList.add('hide-nav');
         		}
 
     		}
-    		// Show when scrolling up
+   			// scrolling up
     		else {
 
         		header.classList.remove('hide-nav');
 
+       		 	// restart animation every time it appears
+        		header.classList.remove('show-nav');
+        		void header.offsetWidth;
+        		header.classList.add('show-nav');
+
     		}
 
     		lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
-		});
-		document.addEventListener('mousemove', function (e) {
-
-    		if (e.clientY < 80) {
-        		header.classList.remove('hide-nav');
-    		}
-
 		});
 	</script>
 </body>
