@@ -396,7 +396,24 @@
         	header.classList.remove('sticky');
     		}
 		});
-</script>
+	</script>
+	<script>
+	let scrollTimer;
+
+	window.addEventListener('scroll', function () {
+
+    const header = document.querySelector('header');
+
+    header.classList.remove('hide-nav');
+
+    clearTimeout(scrollTimer);
+
+    scrollTimer = setTimeout(function () {
+        header.classList.add('hide-nav');
+    }, 1500);
+
+	});
+	</script>
 </body>
 
 </html>
