@@ -443,6 +443,10 @@
 
     		if (e.clientY < 80) {
         		header.classList.remove('hide-nav');
+
+				header.classList.remove('show-nav');
+        		void header.offsetWidth;
+        		header.classList.add('show-nav');
     		}
 
 		});
