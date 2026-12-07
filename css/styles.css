@@ -55,6 +55,16 @@ body.active{
     }
 }
 
+@keyframes hideHeader {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-100%);
+    }
+}
+
 header{
     position:absolute;
     top:0;
@@ -69,8 +79,12 @@ header{
     transition: transform 0.3s ease;
 }
 
+header.show-nav {
+    animation: dropHeader 0.3s ease forwards;
+}
+
 header.hide-nav {
-    transform: translateY(-100%);
+    animation: hideHeader 0.3s ease forwards;
 }
 
 header ul{
