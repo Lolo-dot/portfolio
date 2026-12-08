@@ -387,17 +387,24 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
     <script src="js/scripts.min.js"></script>
 	<script>
+		const isMobile = window.innerWidth <= 768;
+		
 		window.addEventListener('scroll', function() {
-    	const header = document.querySelector('header');
+			
+			if (isMobile) return;
+			
+    		const header = document.querySelector('header');
 
-    	if (window.scrollY > 0) {
-        	header.classList.add('sticky');
+    		if (window.scrollY > 0) {
+        		header.classList.add('sticky');
     		} else {
-        	header.classList.remove('sticky');
+        		header.classList.remove('sticky');
     		}
 		});
 	</script>
 	<script>
+		const isMobile = window.innerWidth <= 768;
+		
 		let lastScrollTop = 0;
 		let mouseOverMenu = false;
 
@@ -413,7 +420,9 @@
 		});
 
 		window.addEventListener('scroll', function () {
-
+			
+			if (isMobile) return;
+			
     		let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
     		// scrolling down
