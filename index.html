@@ -387,11 +387,13 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
     <script src="js/scripts.min.js"></script>
 	<script>
-		const isMobile = window.innerWidth <= 768;
+		function isMobile() {
+    		return window.innerWidth <= 768;
+		}
 		
 		window.addEventListener('scroll', function() {
 			
-			if (isMobile) return;
+			if (isMobile()) return;
 			
     		const header = document.querySelector('header');
 
@@ -403,7 +405,6 @@
 		});
 	</script>
 	<script>
-		const isMobile = window.innerWidth <= 768;
 		
 		let lastScrollTop = 0;
 		let mouseOverMenu = false;
@@ -421,7 +422,7 @@
 
 		window.addEventListener('scroll', function () {
 			
-			if (isMobile) return;
+			if (isMobile()) return;
 			
     		let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
