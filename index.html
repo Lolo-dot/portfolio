@@ -464,6 +464,12 @@
 
 		});
 	</script>
+	<script>
+		document.querySelectorAll('a[href*="section2.html"]').forEach(link => {
+    		link.addEventListener('click', function (e) {
+        		window.location.href = this.getAttribute('href');
+    		});
+		});
+	</script>
 </body>
-
 </html>
