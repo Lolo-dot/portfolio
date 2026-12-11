@@ -482,26 +482,10 @@
                     		behavior: 'smooth',
                     		block: 'start'
                 		});
+						
+						history.replaceState(null, null, window.location.hash);
             		}, 100);
         		}
-    		}
-		});
-
-		const sections = document.querySelectorAll('[id]');
-
-		window.addEventListener('scroll', () => {
-    		let current = '';
-
-    		sections.forEach(section => {
-        		const top = section.offsetTop - 150;
-
-        		if (window.scrollY >= top) {
-            		current = section.id;
-        		}
-    		});
-
-    		if (current) {
-        		history.replaceState(null, null, '#' + current);
     		}
 		});
 	</script>
